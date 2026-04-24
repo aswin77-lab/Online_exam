@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero" style="padding: 6rem 0; text-align: center; max-width: 900px; margin: 0 auto;">
+    <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--primary); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.9rem;">Official Scholarship Portal</p>
+    <h1 style="font-size: 3.5rem; color: var(--secondary); margin-bottom: 1.5rem; font-weight: 800; line-height: 1.2;">Wistora IQ Solutions <br><span class="gradient-text">Scholarship Exam 2026</span></h1>
+    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 3rem; line-height: 1.8;">
+        An exclusive opportunity for aspiring tech professionals to showcase their skills in Python, Data Science, and Digital Marketing. Qualify to earn industry-recognized certification and sponsorship.
+    </p>
+    <div style="display: flex; gap: 1.5rem; justify-content: center;">
+        <a href="/register" class="btn btn-primary" style="padding: 1.2rem 4rem; font-size: 1.1rem;">Register Now</a>
+        <a href="#about" class="btn" style="border: 1px solid #e2e8f0; color: var(--secondary); padding: 1.2rem 3rem;">Learn More</a>
+    </div>
+</div>
+
+<div id="about" style="max-width: 800px; margin: 6rem auto; text-align: center;">
+    <h3 style="font-size: 2rem; color: var(--secondary); margin-bottom: 2rem;">Examination Guidelines</h3>
+    <div class="glass-card" style="text-align: left; background: #ffffff;">
+        <ul style="list-style: none;">
+            <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: start;">
+                <span style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">01</span>
+                <div>
+                    <p style="font-weight: 700; color: var(--secondary);">Eligibility & Registration</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Ensure all details are accurate. A unique email address is required for registration.</p>
+                </div>
+            </li>
+            <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: start;">
+                <span style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">02</span>
+                <div>
+                    <p style="font-weight: 700; color: var(--secondary);">Assessment Format</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Multiple-choice questions with a fixed 1-minute timer per question. System auto-submits on completion.</p>
+                </div>
+            </li>
+            <li style="display: flex; gap: 1rem; align-items: start;">
+                <span style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">03</span>
+                <div>
+                    <p style="font-weight: 700; color: var(--secondary);">Evaluation</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Performance is evaluated by our expert technical panel. Results are directly sent to the scholarship board.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 4rem;">
+        <p style="color: var(--text-muted); font-size: 0.9rem;">By proceeding, you agree to Wistora IQ Solution's terms of assessment.</p>
+        <a href="/register" class="btn btn-primary" style="margin-top: 1.5rem; padding: 1rem 3rem;">Start Assessment</a>
+    </div>
+</div>
+{% endblock %}

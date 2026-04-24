@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block head %}
+<style>
+    .sticky-timer {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        z-index: 1000;
+        min-width: 150px;
+    }
+    .timer-alert {
+        color: #ef4444 !important;
+        animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sticky-timer">
+    <div class="glass-card" style="padding: 1rem; border-color: var(--accent);">
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Time Remaining</p>
+        <h2 id="timer" style="color: var(--accent);">00:00</h2>
+    </div>
+</div>
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="margin-bottom: 2rem;">
+        <h1>Course: <span class="gradient-text">{{ session.course }}</span></h1>
+        <p style="color: var(--text-muted);">Please answer all questions. Do not refresh the page.</p>
+    </div>
+
+    <form id="examForm" action="/submit_exam" method="POST">
+        {% if questions %}
+            {% for q in questions %}
+                <div class="glass-card question-card">
+                    <p style="margin-bottom: 1.5rem; font-size: 1.1rem; font-weight: 600;">
+                        Question {{ loop.index }}: {{ q.question }}
+                    </p>
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="1" required> {{ q.option1 }}
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="2"> {{ q.option2 }}
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="3"> {{ q.option3 }}
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q_{{ q.id }}" value="4"> {{ q.option4 }}
+                    </label>
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Submit Exam</button>
+        {% else %}
+            <div class="glass-card">
+                <p>No questions available for this course yet. Please contact staff.</p>
+                <a href="/" class="btn btn-primary" style="margin-top: 1rem;">Go Back</a>
+            </div>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const numQuestions = parseInt("{{ questions|length }}");
+    let timeRemaining = numQuestions * 60; // 60 seconds per question
+
+    const timerElement = document.getElementById('timer');
+    const examForm = document.getElementById('examForm');
+
+    function updateTimer() {
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (timeRemaining < 10) {
+            timerElement.classList.add('timer-alert');
+        } else {
+            timerElement.classList.remove('timer-alert');
+        }
+
+        if (timeRemaining <= 0) {
+            clearInterval(interval);
+            alert("Time is up! Your exam will be submitted automatically.");
+            examForm.submit();
+        }
+        timeRemaining--;
+    }
+
+    const interval = setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Prevent page refresh/leave
+    window.onbeforeunload = function() {
+        return "Are you sure you want to leave? Your progress will be lost and you might lose your attempt.";
+    };
+
+    examForm.onsubmit = function() {
+        window.onbeforeunload = null;
+    };
+</script>
+{% endblock %}
